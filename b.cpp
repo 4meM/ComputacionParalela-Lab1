@@ -15,7 +15,7 @@ typedef priority_queue<int> maxHeap;
 typedef priority_queue<int, vector<int>, greater<int>> minHeap;
 
 vector<vector<int>> matriz1(3, vector<int>(3,1)), matriz2(3, vector<int>(3,2));
-vector<pair<int,int>> sizes_matrices = {{3,3},{4,4},{5,5},{6,6},{7,7},{8,8},{12,12},{16, 16},{20,20,}, {25,25}, {30,30}, {35, 35}, {40, 40}, {50,50}, {75, 75}, {100,100}, {150, 150}, {200, 200}, {250, 250}};
+vector<pair<int,int>> sizes_matrices = {{1,1},{2,2},{4,4},{8,8},{16, 16},{32,32}, {64,64}, {128,128}, {256, 256}, {512, 512}};
 
 
 int main() {

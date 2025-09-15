@@ -15,18 +15,24 @@ vector<int> X(MAX,1), Y(MAX,0);
 unordered_map<int,unordered_set<double*>> cache_filas;
 
 void insertar_cache(int i, int j, queue<int>& q, int& cache_misses) {
-    if(cache_filas[i].find(&A[i][j]) == cache_filas[i].end()){
-        if(cache_filas.size() == MAX_CACHE){
+    auto itFila = cache_filas.find(i);
+    bool filaExiste = (itFila != cache_filas.end());
+    bool hit = filaExiste && (itFila -> second.find(&A[i][j])!= itFila -> second.end());
+
+    if(!hit){
+        if(!filaExiste && cache_filas.size() == MAX_CACHE){
             int fila_a_eliminar = q.front();
             q.pop();
             cache_filas.erase(fila_a_eliminar);
         }
-        q.push(i);
-        for(int k = 0; k < MAX; k++){
-            cache_filas[i].insert(&A[i][k]);
+        if(!filaExiste){
+            q.push(i);
+            for(int k = 0; k <MAX; k++){
+                cache_filas[i].insert(&A[i][k]);
+            }
         }
         cout << "Cache miss fila " << i << '\n';
-        cache_misses ++;
+        cache_misses++;
     }
     Y[i] += A[i][j]*X[j];
 }
@@ -40,7 +46,8 @@ int main() {
         for(j = 0; j < MAX; j++){
             insertar_cache(i, j, q, cache_misses);
         }
-    }  
+    }
+
     cout << "Cache misses: " << cache_misses << '\n';
     cache_filas.clear();
     cache_misses = 0;
@@ -50,6 +57,7 @@ int main() {
             insertar_cache(i, j, q, cache_misses);
         }
     }
+    
     cout << "Cache misses: " << cache_misses << '\n';
 
 }
